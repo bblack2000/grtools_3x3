@@ -11,6 +11,10 @@ fitted.grt_wind_fit <- function(object, out_format="vector", ...){
    if (any(model$restrictions=="r3x2")){
      return(fitted_grt_wind_fit_r3x2(model, out_format=out_format))
    }
+  
+  if (any(model$restrictions=="r3x3")){
+    return(fitted_grt_wind_fit_r3x3(model, out_format=out_format))
+  }
    
    N <- model$N
    predicted <- c()

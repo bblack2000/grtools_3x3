@@ -22,6 +22,19 @@ plot.grt_wind_fit <- function(x, labels=c("dim A", "dim B"), ellipse_width=0.8, 
                               cols=c("darkred", "darkgreen", "darkblue", "darkorange"), ...){
   model <- x
   
+  if (any(model$restrictions == "r3x3")) {
+    return(plot_grt_wind_fit_r3x3(
+      model,
+      labels = labels,
+      ellipse_width = ellipse_width,
+      bounds = bounds,
+      color_plot = color_plot,
+      solid_margs = solid_margs,
+      cols = cols,
+      ...
+    ))
+  }
+  
   if (!isTRUE(color_plot)){
     cols <- c("black", "black", "black", "black")
   }

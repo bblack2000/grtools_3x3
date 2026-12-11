@@ -22,5 +22,5 @@ Imports:
 Suggests:
     MASS
 LinkingTo: Rcpp
-RoxygenNote: 6.1.1
 Encoding: UTF-8
+Config/roxygen2/version: 8.1.1

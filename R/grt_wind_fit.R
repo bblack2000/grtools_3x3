@@ -124,6 +124,12 @@ grt_wind_fit <- function(cmats, start_params=c(), model="1-VAR", rand_pert=0.3, 
     return(grt_wind_fit_r3x2(cmats, start_params=start_params, model=model, rand_pert=rand_pert, control=control))
   }
   
+  if (any(model=="r3x3")){
+    return(grt_wind_fit_r3x3(cmats, start_params=start_params, model=model,
+                             rand_pert=rand_pert, control=control))
+  }
+
+  
   # get number of subjects
   N = length(cmats)
   

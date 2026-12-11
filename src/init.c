@@ -2,10 +2,12 @@
 #include <Rinternals.h>
 #include <R_ext/Rdynload.h>
 
-extern SEXP grtools_matrixloglikC(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP _grtools_matrixloglikC(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP _grtools_matrixloglikC_r3x3(SEXP, SEXP, SEXP, SEXP, SEXP);
 
 static const R_CallMethodDef CallEntries[] = {
-  {"grtools_matrixloglikC", (DL_FUNC) &grtools_matrixloglikC, 5},
+  {"_grtools_matrixloglikC", (DL_FUNC) &_grtools_matrixloglikC, 5},
+  {"_grtools_matrixloglikC_r3x3", (DL_FUNC) &_grtools_matrixloglikC_r3x3, 5},
   {NULL, NULL, 0}
 };
 

@@ -53,6 +53,18 @@ wald <- function(x, ...) UseMethod("wald")
 wald.grt_wind_fit <- function(x, cmats, estimate_hess=T, ...){
   fitted_model <- x
   
+  
+# dispatch 3x3 models to 3x3 Wald method
+  if (any(fitted_model$restrictions == "r3x3")) {
+    return(
+      wald_grt_wind_fit_r3x3(
+        fitted_model = fitted_model,
+        cmats = cmats,
+        estimate_hess = estimate_hess
+      )
+    )
+  }
+  
   # only run Wald test if a full GRT-wIND model is provided
   if (fitted_model$model!="GRT-wIND_full") {
     stop("Wald tests can be computed only when a full GRT-wIND model has been fitted to the data")
